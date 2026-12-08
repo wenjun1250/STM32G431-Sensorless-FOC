@@ -4,6 +4,7 @@
 [![Observer](https://img.shields.io/badge/Observer-20kHz%204th--Order%20EKF-0891B2?style=flat-square)](#)
 [![Startup](https://img.shields.io/badge/Startup-0%20RPM%20I%2FF%20%2B%20Auto--Restart-059669?style=flat-square)](#)
 [![Host](https://img.shields.io/badge/VOFA%2B-JustFloat%201Mbps-7C3AED?style=flat-square)](#vofa-上位机配置与控制指令)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
 [![Sister Repo](https://img.shields.io/badge/有感三环基础篇-STM32G431--Sensored--FOC-475569?style=flat-square)](https://github.com/wenjun1250/STM32G431-Sensored-FOC)
 
 基于 **STM32G431RBT6（170 MHz Cortex-M4F + 硬件 CORDIC）** 实现的完整**纯无感 FOC 闭环驱动系统**。集成了 **5 阶段离线自动参数辨识**、**20 kHz 稀疏对称四阶 EKF 观测器（含死区前馈补偿）**、**零速 I/F 三段式无冲击自启**以及**堵转失步保护与自动恢复**，同时保留与物理编码器的实时影子对标及一键有感/无感热切换能力。
@@ -114,3 +115,11 @@ MOTOR/
 2. 打开 VOFA+（`JustFloat`，`1000000 bps`），接通 `12V` 电源：
    - **纯无感体验（拔掉编码器即可）**：上电自动执行 `M=5` 零速自启并锁定 `600 RPM`，发送 `S=1500` / `S=2000` 测试宽域调速，发 `E=0` 观赏 SVPWM 马鞍波，轻捏转子堵停体验自动断桥保护与重启恢复。
    - **影子精度对标（插上编码器）**：先发 `M=6` 校准编码器零偏 → 发 `E=1` 看 EKF 与编码器锯齿波重合 → 发 `D=0` / `D=1` 实时对比死区补偿效果 → 发 `M=3` 体验全自动参数辨识。
+
+---
+
+## 开源协议与免责声明
+
+- 本项目应用层核心代码（`MDK-ARM/APP/`）及原创工程文档采用 **[MIT License](LICENSE)** 开源；
+- `Drivers/` 目录下的 STMicroelectronics HAL/LL 驱动与 ARM CMSIS 保留其各自原厂开源协议；
+- **安全提示**：电机驱动涉及大电流与高速旋转部件，移植至其他功率板或电机前请先核对硬件引脚、相电流采样比例与保护阈值，建议初次测试使用限流直流电源。
