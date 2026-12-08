@@ -1,0 +1,29 @@
+# Keil MDK-ARM build outputs & user-local workspace files
+MDK-ARM/MOTOR/
+MDK-ARM/DebugConfig/
+MDK-ARM/RTE/
+MDK-ARM/*.uvguix.*
+MDK-ARM/*.scvd
+MDK-ARM/*.lst
+MDK-ARM/*.map
+MDK-ARM/*.bak
+MDK-ARM/*.dep
+MDK-ARM/*.log
+MDK-ARM/JLinkLog.txt
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.bin
+*.htm
+*.lnp
+*.build_log.htm
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.swp
+.vscode/
